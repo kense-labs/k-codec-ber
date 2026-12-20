@@ -1,0 +1,8 @@
+{
+  "scope": "ASN.1 BER 基本编码解码器，同时支持定长编码与构造类型的不定长 0x80..0x00 0x00 (EOC) 编码，拒绝原始类型使用不定长。",
+  "domain": "覆盖构造/原始位、定长/不定长、EOC 终止符缺失与截断载荷共 32 组样本。",
+  "mutant": [
+    "if !constructed {",
+    "if !constructed && false {"
+  ]
+}
