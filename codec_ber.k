@@ -47,7 +47,7 @@ fn read_ber(buf: const u8[:], out: BerFrame&) -> i64 {
             return 1;
         }
         for i in n {
-            vlen = (vlen << 8) | (buf[2 + i] as i64);
+            vlen = (vlen << 8) | (buf[2 + i]);
         }
         off = 2 + n;
     }
