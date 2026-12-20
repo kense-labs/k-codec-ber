@@ -1,7 +1,7 @@
 namespace codec_ber;
 
 import std;
-import .internal.core;
+import .internal.codec_ber_core;
 
 struct BerFrame {
     tag:         u8   = 0,
@@ -30,7 +30,7 @@ fn read_ber(buf: const u8[:], out: BerFrame&) -> i64 {
         if !constructed {
             return 2;
         }
-        let eoc = core::find_eoc(buf, 2);
+        let eoc = codec_ber_core::find_eoc(buf, 2);
         if eoc < 0 {
             return 3;
         }
