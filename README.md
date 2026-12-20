@@ -1,6 +1,6 @@
 # k-codec-ber
 
-K0272 · 基本编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0272 · 基本编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ASN.1 BER 基本编码解码器，同时支持定长编码与构造类型的不定长 0x80..0x00 0x00 (EOC) 编码，拒绝原始类型使用不定长。
 
@@ -11,7 +11,7 @@ ASN.1 BER 基本编码解码器，同时支持定长编码与构造类型的不�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_ber;`：
 
 ```sh
-k add kense-labs/k-codec-ber --version "^0.1.0"
+k add kense-labs/k-codec-ber --version "^0.1.1"
 k lock
 k audit
 ```
