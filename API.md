@@ -3,8 +3,13 @@
 建议导入名为 `codec_ber`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_ber(input, options) -> Result
-ber_diagnostic(error) -> Diagnostic
+read_ber(buf: const u8[:], out: BerFrame&) -> i64
+read_ber_at(buf: const u8[:], offset: i64, out: BerFrame&, next_off: i64&) -> i64
+write_ber_definite(tag: u8, val: const u8[:], out: u8[>..]&) -> bool
+write_ber_indefinite(tag: u8, val: const u8[:], out: u8[>..]&) -> bool
+is_constructed_tag(tag: u8) -> bool
+tag_class(tag: u8) -> u8
+ber_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

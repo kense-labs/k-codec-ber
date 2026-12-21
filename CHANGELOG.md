@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-ber` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `read_ber_at`, `write_ber_definite`, `write_ber_indefinite`, `is_constructed_tag`, and `tag_class`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

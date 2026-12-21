@@ -28,5 +28,18 @@ fn main() {
     let def_trunc: u8[3] = [0x04, 0x05, 0xaa];
     assert(codec_ber::read_ber(def_trunc, fr) == 1);
     assert(codec_ber::ber_diagnostic(3) == "missing_eoc");
+
+    // New APIs: is_constructed_tag, tag_class, write_ber_definite, write_ber_indefinite, read_ber_at
+    assert(codec_ber::is_constructed_tag(0x30) && !codec_ber::is_constructed_tag(0x04));
+    assert(codec_ber::tag_class(0x04) == 0 && codec_ber::tag_class(0xa0) == 2);
+    var stream: u8[>..] = [];
+    let p1: u8[2] = [0x11, 0x22];
+    let p2: u8[3] = [0x33, 0x44, 0x55];
+    assert(codec_ber::write_ber_definite(0x04, p1, stream));
+    assert(codec_ber::write_ber_indefinite(0x30, p2, stream));
+    assert(!codec_ber::write_ber_indefinite(0x04, p2, stream));
+    var next_off: i64 = 0;
+    assert(codec_ber::read_ber_at(stream[..], 0, fr, next_off) == 0 && !fr.indefinite && fr.content_len == 2 && next_off == 4);
+    assert(codec_ber::read_ber_at(stream[..], next_off, fr, next_off) == 0 && fr.indefinite && fr.content_len == 3 && next_off == 11);
     print("E2E OK");
 }
