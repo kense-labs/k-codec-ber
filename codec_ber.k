@@ -11,14 +11,14 @@ struct BerFrame {
     consumed:    i64  = 0,
 }
 
-fn ber_diagnostic(rc: i64) -> const u8[:] {
+inline fn ber_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated"; }
     if rc == 2 { return "primitive_cannot_be_indefinite"; }
     return "missing_eoc";
 }
 
-fn read_ber(buf: const u8[:], out: BerFrame&) -> i64 {
+inline fn read_ber(buf: const u8[:], out: BerFrame&) -> i64 {
     out = BerFrame { .. };
     if buf.len < 2 {
         return 1;
